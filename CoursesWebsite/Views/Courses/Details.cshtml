@@ -1,0 +1,53 @@
+@model CoursesWebsite.Models.Course
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-9">
+            <div class="card shadow-sm border-0 overflow-hidden">
+                @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                {
+                    <img src="@Model.ImageUrl" class="card-img-top" alt="@Model.Title" style="max-height: 350px; object-fit: cover;" />
+                }
+                <div class="card-body p-4">
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <span class="badge bg-secondary fs-6">@Model.Category</span>
+                        <span class="badge bg-info text-dark fs-6">@Model.Level</span>
+                    </div>
+
+                    <h1 class="display-6 fw-bold mb-3">@Model.Title</h1>
+                    <p class="text-muted fs-5 mb-4">Taught by <strong>@Model.Instructor</strong></p>
+
+                    <div class="row g-3 p-3 bg-light rounded mb-4">
+                        <div class="col-sm-6">
+                            <span class="text-muted d-block small">Duration</span>
+                            <span class="fs-5 fw-semibold">@Model.DurationHours hours</span>
+                        </div>
+                        <div class="col-sm-6">
+                            <span class="text-muted d-block small">Tuition / Price</span>
+                            <span class="fs-4 fw-bold text-success">@Model.Price.ToString("C")</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <h5 class="fw-bold">Course Description</h5>
+                        <p class="text-secondary lh-base">
+                            @(string.IsNullOrEmpty(Model.Description) ? "No description provided." : Model.Description)
+                        </p>
+                    </div>
+
+                    <div class="d-flex justify-content-between pt-3 border-top">
+                        <a asp-action="Index" class="btn btn-outline-secondary">Back to Courses</a>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary px-4">Edit Course</a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

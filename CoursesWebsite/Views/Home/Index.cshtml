@@ -1,0 +1,51 @@
+
+@{
+    var featuredCourses = ViewBag.FeaturedCourses;
+    var totalCourses = ViewBag.TotalCourses ?? 0;
+    var isAdmin = User.IsInRole("Admin");
+    var isAuthenticated = User.Identity != null && User.Identity.IsAuthenticated;
+    var displayName = isAuthenticated ? User.Identity.Name : "there";
+}
+<section class="home-hero">
+ <div class="container"><div class="row align-items-center g-4">
+  <div class="col-lg-7">
+   <span class="hero-eyebrow">LEARN • GROW • ACHIEVE</span>
+   <h1 class="hero-title">Build your future,<span>one course at a time.</span></h1>
+   <p class="hero-description">Discover practical courses, learn from experienced instructors, and take the next step in your learning journey.</p>
+   @if (isAuthenticated) { <p class="hero-welcome">Welcome back, <strong>@displayName</strong>.</p> }
+   <a href="/Courses" class="btn hero-cta">Explore Courses <span aria-hidden="true">&rarr;</span></a>
+  </div>
+  <div class="col-lg-5"><div class="hero-visual" aria-hidden="true">
+   <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+   <div class="hero-learning-card"><div class="learning-icon">CH</div><span class="learning-label">YOUR NEXT CHAPTER</span><strong>Knowledge is your advantage.</strong><div class="learning-progress"><span></span></div><small>Keep moving forward</small></div>
+   <div class="hero-floating-badge">Learn something new</div>
+  </div></div>
+ </div></div>
+</section>
+@if (isAdmin) {
+ <section class="container admin-dashboard">
+  <div class="section-heading"><div><span class="section-kicker">ADMINISTRATION</span><h2>Your dashboard</h2><p>Manage your learning platform from one place.</p></div><span class="admin-pill">Administrator</span></div>
+  <div class="row g-3 mb-4">
+   <div class="col-md-4"><div class="stat-card"><span class="stat-label">Total courses</span><strong class="stat-value">@totalCourses</strong><span class="stat-note">Courses on the platform</span></div></div>
+   <div class="col-md-4"><a href="/Courses" class="admin-action-card"><span class="action-icon">▤</span><strong>Manage Courses</strong><span>View and manage all courses</span><span class="action-arrow">&rarr;</span></a></div>
+   <div class="col-md-4"><a href="/Courses/Create" class="admin-action-card"><span class="action-icon">＋</span><strong>Add New Course</strong><span>Publish a new learning opportunity</span><span class="action-arrow">&rarr;</span></a></div>
+  </div>
+ </section>
+} else {
+ <section class="container user-welcome-section"><div class="user-welcome-card"><div><span class="section-kicker">WELCOME TO COURSEHUB</span><h2>Your learning journey starts here.</h2><p>Explore the available courses and find the skills you want to develop next.</p></div><a href="/Courses" class="btn user-browse-btn">Browse all courses &rarr;</a></div></section>
+}
+<section class="container featured-section">
+ <div class="section-heading"><div><span class="section-kicker">HANDPICKED FOR YOU</span><h2>Featured courses</h2><p>Explore some of the learning opportunities available on CourseHub.</p></div><a href="/Courses" class="view-all-link">View all courses &rarr;</a></div>
+ @if (featuredCourses != null && ((IEnumerable<dynamic>)featuredCourses).Any()) {
+  <div class="row g-4">
+   @foreach (var course in featuredCourses) {
+    <div class="col-md-6 col-lg-4"><article class="course-card home-course-card"><div class="course-card-accent"></div><div class="course-card-body">
+     <span class="category-badge">@course.Category</span><h3>@course.Title</h3><p class="course-instructor">By @course.Instructor</p>
+     <div class="course-card-meta"><span>@course.DurationHours hours</span><strong>@string.Format("{0:N2}", course.Price)</strong></div>
+     <a href="@Url.Content("~/Courses/Details/" + course.Id)" class="course-details-link">View details <span aria-hidden="true">&rarr;</span></a>
+    </div></article></div>
+   }
+  </div>
+ } else { <div class="empty-courses"><h3>No featured courses yet</h3><p>New courses will appear here as soon as they are available.</p></div> }
+</section>
+
