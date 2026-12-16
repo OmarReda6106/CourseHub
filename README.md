@@ -16,8 +16,10 @@ dotnet run
 
 Then open the URL shown in the console (for example http://localhost:5165).
 
-The SQLite database (`app.db`) is created automatically on first run, together with
-the roles, the Admin account, and 6 sample courses. No manual database setup needed.
+The SQL Server database (`CourseHubDb`) is created automatically on first run
+(EF Core migrations run at startup), together with the roles, the Admin account,
+and 6 sample courses. SQL Server (Developer or Express) must be installed and
+running; inspect the data in SSMS.
 
 ## Accounts
 
@@ -61,6 +63,9 @@ the roles, the Admin account, and 6 sample courses. No manual database setup nee
 
 ## Database
 
-SQLite via Entity Framework Core. Connection string is in `appsettings.json`
-(`DataSource=app.db`). To reset everything, stop the site, delete `app.db`,
+SQL Server via Entity Framework Core (`Microsoft.EntityFrameworkCore.SqlServer`).
+Connection string is in `appsettings.json`:
+`Server=.;Database=CourseHubDb;Trusted_Connection=True;TrustServerCertificate=True;`
+(`Server=.` is the default instance; use `.\SQLEXPRESS` for SQL Server Express.)
+To reset everything, stop the site, delete the `CourseHubDb` database in SSMS,
 and run again — roles, Admin, and sample courses are recreated.

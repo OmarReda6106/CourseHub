@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace CoursesWebsite.Models;
 
@@ -23,6 +24,7 @@ public class Course
     public string Category { get; set; } = string.Empty;
 
     [Range(0, 100000, ErrorMessage = "Price must be 0 or more")]
+    [Column(TypeName = "decimal(18,2)")]
     public decimal Price { get; set; }
 
     [Range(1, 500, ErrorMessage = "Duration must be between 1 and 500 hours")]
