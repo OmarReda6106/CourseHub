@@ -30,6 +30,12 @@ builder.Services.ConfigureApplicationCookie(options =>
 
 builder.Services.AddControllersWithViews();
 
+// Session stores the password-reset verification code for a few minutes.
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromMinutes(15);
+});
+
 var app = builder.Build();
 
 // Seed roles, the Admin account and sample courses on startup.
@@ -48,6 +54,7 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 
+app.UseSession();
 app.UseRouting();
 
 // Authentication = who are you? Authorization = what are you allowed to do?

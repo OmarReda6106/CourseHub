@@ -2,20 +2,24 @@
 (() => {
 "use strict";
 const input = document.getElementById("courseSearch");
+const categorySelect = document.getElementById("categoryFilter");
 const cards = [...document.querySelectorAll(".course-card")];
 const empty = document.getElementById("noResults");
 if (input && cards.length) {
  const filter = () => {
   const q = input.value.trim().toLowerCase();
+  const category = categorySelect ? categorySelect.value : "";
   let count = 0;
   cards.forEach(card => {
    const text = [card.dataset.title,card.dataset.instructor,card.dataset.category].join(" ").toLowerCase();
-   card.hidden = !text.includes(q);
+   card.hidden = !text.includes(q) || (category && card.dataset.category !== category);
    if (!card.hidden) count++;
   });
   if (empty) empty.hidden = count !== 0;
  };
- input.addEventListener("input",filter); filter();
+ input.addEventListener("input",filter);
+ if (categorySelect) categorySelect.addEventListener("change",filter);
+ filter();
 }
 document.addEventListener("click",e => {
  const button = e.target.closest(".delete-btn");

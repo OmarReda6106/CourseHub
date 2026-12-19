@@ -39,10 +39,17 @@ running; inspect the data in SSMS.
 - **Homepage after login**, tailored to the role: Admin sees a dashboard with
   statistics and shortcuts; User sees a welcome section. Both see featured courses.
 - **CRUD** on the `Course` entity (`Controllers/CoursesController.cs` + `Views/Courses/`).
-- **JavaScript interactivity** (`wwwroot/js/courses.js`), three features:
+- **JavaScript interactivity** (`wwwroot/js/courses.js`), four features:
   1. Live search on the courses page (filters cards as you type, no page refresh).
-  2. Delete confirmation dialog showing the course title.
-  3. Form validation on Create/Edit with inline error messages.
+  2. Category filter dropdown that works together with the search.
+  3. Delete confirmation dialog showing the course title.
+  4. Form validation on Create/Edit with inline error messages.
+- **Forgot password:** enter email or phone number, receive a 6-digit
+  verification code (shown on the page in demo mode, since there is no mail
+  server), then set a new password.
+- **Profile page** with change password, and an **Admin Users page** to
+  promote/demote/delete accounts.
+- **Course image upload** from the device (image files only) or by URL.
 - **Consistent styling:** Bootstrap 5 + custom CSS in `wwwroot/css/site.css`,
   shared layout in `Views/Shared/_Layout.cshtml`.
 
@@ -54,7 +61,9 @@ running; inspect the data in SSMS.
 - `Data/Migrations/` — EF Core migrations (Identity schema + Courses table).
 - `Models/Course.cs` — the course entity with validation attributes.
 - `Models/AccountViewModels.cs` — Register/Login form models.
-- `Controllers/AccountController.cs` — Register, Login, Logout, AccessDenied.
+- `Controllers/AccountController.cs` — Register, Login, Logout, Forgot/Reset
+  password with verification code, Profile, AccessDenied.
+- `Controllers/UsersController.cs` — Admin-only user management.
 - `Controllers/CoursesController.cs` — course CRUD with role protection.
 - `Controllers/HomeController.cs` — homepage data (total + featured courses).
 - `Views/` — Razor views (Home, Courses, Account, Shared layout).
@@ -65,7 +74,7 @@ running; inspect the data in SSMS.
 
 SQL Server via Entity Framework Core (`Microsoft.EntityFrameworkCore.SqlServer`).
 Connection string is in `appsettings.json`:
-`Server=.;Database=CourseHubDb;Trusted_Connection=True;TrustServerCertificate=True;`
-(`Server=.` is the default instance; use `.\SQLEXPRESS` for SQL Server Express.)
+`Server=.\SQLEXPRESS;Database=CourseHubDb;Trusted_Connection=True;TrustServerCertificate=True;`
+(`.\SQLEXPRESS` is SQL Server Express; use `Server=.` for the default instance.)
 To reset everything, stop the site, delete the `CourseHubDb` database in SSMS,
 and run again — roles, Admin, and sample courses are recreated.

@@ -45,6 +45,18 @@
                         {
                             <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary px-4">Edit Course</a>
                         }
+                        else if (ViewBag.IsEnrolled == true)
+                        {
+                            <form asp-action="Unenroll" asp-route-id="@Model.Id" method="post">
+                                <button type="submit" class="btn btn-outline-danger px-4">Unenroll</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <form asp-action="Enroll" asp-route-id="@Model.Id" method="post">
+                                <button type="submit" class="btn btn-success px-4">Enroll Now</button>
+                            </form>
+                        }
                     </div>
                 </div>
             </div>

@@ -13,4 +13,14 @@ public class ApplicationDbContext : IdentityDbContext
     }
 
     public DbSet<Course> Courses => Set<Course>();
+    public DbSet<Enrollment> Enrollments => Set<Enrollment>();
+
+    protected override void OnModelCreating(ModelBuilder builder)
+    {
+        base.OnModelCreating(builder);
+        // A user can enroll in the same course only once.
+        builder.Entity<Enrollment>()
+            .HasIndex(e => new { e.UserId, e.CourseId })
+            .IsUnique();
+    }
 }

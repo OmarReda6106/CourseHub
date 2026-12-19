@@ -1,0 +1,47 @@
+@model IEnumerable<Microsoft.AspNetCore.Identity.IdentityUser>
+@{
+    ViewData["Title"] = "Users";
+    var roles = (Dictionary<string, IList<string>>)ViewBag.Roles;
+}
+<h1 class="mb-3">Users</h1>
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+<table class="table table-striped align-middle">
+    <thead>
+        <tr><th>Email</th><th>Role</th><th class="text-end">Actions</th></tr>
+    </thead>
+    <tbody>
+    @foreach (var user in Model)
+    {
+        var isAdmin = roles[user.Id].Contains("Admin");
+        <tr>
+            <td>@user.Email</td>
+            <td>
+                @if (isAdmin)
+                {
+                    <span class="badge bg-danger">Admin</span>
+                }
+                else
+                {
+                    <span class="badge bg-secondary">User</span>
+                }
+            </td>
+            <td class="text-end">
+                <form asp-action="ToggleRole" method="post" class="d-inline">
+                    <input type="hidden" name="id" value="@user.Id" />
+                    <button type="submit" class="btn btn-sm btn-outline-primary">
+                        @(isAdmin ? "Make User" : "Make Admin")
+                    </button>
+                </form>
+                <form asp-action="Delete" method="post" class="d-inline"
+                      onsubmit="return confirm('Delete this account?');">
+                    <input type="hidden" name="id" value="@user.Id" />
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
